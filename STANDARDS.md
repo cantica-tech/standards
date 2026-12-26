@@ -18,7 +18,7 @@ and hold only its **ratchet** — the existing violations it has not fixed yet, 
 
 | Language | Format | Lint | Types | Notes |
 |---|---|---|---|---|
-| Python ≥ 3.11 | Ruff format, 120 columns | Ruff: `E W F I B UP SIM C4 PTH RUF PL S N` | Pyright `standard`, `strict` per new module | tests may `assert`; lazy imports allowed; complexity counts reviewed, not gated |
+| Python ≥ 3.13 | Ruff format, 120 columns | Ruff: `E W F I B UP SIM C4 PTH RUF PL S N` | Pyright `standard`, `strict` per new module | tests may `assert`; lazy imports allowed; complexity counts reviewed, not gated |
 | TypeScript (a Node project: root `package.json`) | Prettier, 120 columns | ESLint ≥ 9 flat config + typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` (`typescript/eslint.config.mjs`); ratchet: ESLint bulk suppressions | `tsc` strict + `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch` (`typescript/tsconfig.strict.json`) | |
 | Markdown | none (prose is hand-wrapped, never reflowed) | markdownlint (`markdown/markdownlint.jsonc`) | — | no line length; compact tables |
 | YAML | — | yamllint (`yaml/yamllint.yaml`) | — | no line length |
@@ -49,8 +49,8 @@ and hold only its **ratchet** — the existing violations it has not fixed yet, 
    ```yaml
    jobs:
      standards:
-       uses: cantica-tech/standards/.github/workflows/lint.yml@v0.1.2
-       with: { ref: v0.1.2 }
+       uses: cantica-tech/standards/.github/workflows/lint.yml@v0.1.3
+       with: { ref: v0.1.3 }
    ```
 
 4. TypeScript: the sync writes `.standards/eslint-standard.mjs` (not named eslint.config.*: ESLint would take it for that folder's config), `.standards/tsconfig.strict.json` and
